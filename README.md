@@ -154,7 +154,7 @@ Works with [ntfy](https://ntfy.sh), Slack incoming webhooks, Discord webhooks an
 
 ## Pricing
 
-A **Nano** sandbox (½ vCPU, 1 GB) costs **$0.00405 an hour** per agent. Egress is free. Paused sessions pay nothing for compute.
+A **Nano** sandbox (½ vCPU, 1 GB) costs **$0.00405 an hour** per agent. Outbound traffic is free up to 2 TB per account over a rolling 30 days, then it is blocked. Paused sessions pay nothing for compute.
 
 | 50 agents for one hour | Cost |
 |---|---|
@@ -167,18 +167,18 @@ That's **42× cheaper** with CPU maxed out. A typical agent mostly waits on the 
 
 ### How many agents at once
 
-**Runs on Pro ($19/mo): up to 40 agents at once on Nano.** Need more? Pro $99 runs 220.
+**Runs on Pro ($19/mo): up to 120 agents at once on Nano.** Need more? Pro $99 runs 660.
 
 | Plan | Agents at once (Nano) | Start limits |
 |---|---|---|
-| **Pro $19/month** | **40** | none |
-| Pro $99/month | 220 | none |
-| Pay-as-you-go | 40 | 12 starts a minute (24 once you've paid $20 in total) |
+| **Pro $19/month** | **120** | none |
+| Pro $99/month | 660 | none |
+| Pay-as-you-go | 120 | 12 starts a minute (24 once you've paid $20 in total) |
 | 7-day trial (card required) | 2, each deleted 1 hour after it starts, US regions only (see [Known limitations](#known-limitations)) | 6 starts a minute |
 
 Upgrade to Pro for more agents at once and no start limits: https://lizard.build/pricing
 
-Limits count vCPU, and a Nano session counts as 1. When you hit a limit, lzs says which one (how many run, the limit, or starting too fast) and what lifts it, and `lzs fan` stops starting more. `lzs stop` / `lzs rm` free a slot.
+Limits count vCPU, and a Nano session counts as 0.5. When you hit a limit, lzs says which one (how many run, the limit, or starting too fast) and what lifts it, and `lzs fan` stops starting more. `lzs stop` / `lzs rm` free a slot.
 
 ## Requirements
 
